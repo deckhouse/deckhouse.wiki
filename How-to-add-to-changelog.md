@@ -1,7 +1,8 @@
 # How to add to changelog
 
-The "changes" block contains a list of YAML documents. It describes a changelog entry that is automatically collected
-in a release changelog PR. It helps tracking changes, writing release messages, and shipping the changes to clusters!
+The "changes" block contains a list of YAML documents. It describes a changelog entry that is
+automatically collected in a release changelog PR. It helps tracking changes, writing release
+messages, and shipping the changes list to clusters!
 
 
 ## Block example
@@ -37,21 +38,27 @@ impact_level: low
 
 Required.
 
-Affected module in kebab case, e.g. "node-manager", or "global" is multiple modules
-involved. It is better to avoid "global" and use multiple YAMLs for the set of modules.
+Section values are validated. Allowed valus are limited to those which are specified in the
+[changelog
+action](https://github.com/deckhouse/deckhouse/blob/main/.github/actions/milestone-changelog/action.yml#L39-L42).
+Explicitly we allow section to be a module name, or the name of another project part, or some
+additional values.
 
-Examples:
+For a module, section must be a module name in kebab-case withoud the number from the directory
+name. Valid module names are picked from `modules` directory, as well as `ee/modules` and
+`ee/fe/modules`, whereas the root directory "ee" or "ee/fe" doesn't matter.  When multiple modules
+affected, there should be multiple changes blocks. Examples: "cloud-provider-aws", "node-manager".
 
-  - <kebab-case of a modules/*>, like "cloud-provider-aws", "node-manager"
-  - "dhctl"
-  - "candi"
-  - "deckhouse-controller"
-  - *_lib
-  - "docs", includes website changes, should always have low impact
-  - "tests", should always have low impact
-  - "tools", should always have low impact
-  - "ci", should always have low impact
-  - "global" affects all possible modules at once, discouraged if only a few of modules affected
+Changes affecting other components should use values equal to corresponding directory names from
+project root, e.g. "dhctl", "candi", "deckhouse-controller".
+
+Additionally, valid sections include the changes of meta things, e.g. "ci".
+
+Allowed sections can have forced impact level. For this, the sectin can be included twice in the
+list. Only the most detailed section definition will be accounted. E.g. for "tools" and "docs" we
+overwrite definitions and force low impact level. Forced impact level cannot be overwritten by the
+changes block in a PR. It also means, that impact level in the block can be omitted for such
+sections.
 
 ### `type`
 
@@ -74,7 +81,9 @@ Examples:
 
 Required if `impact_level` is "high", optional otherwise.
 
-Contains any notable detail about the influence, e.g. expected restarts, downtime, config changes, migrations, etc. It's fine to contain multiple lines of text here. Also, it can contain just a uselful note, depending on the impact level.
+Contains any notable detail about the influence, e.g. expected restarts, downtime, config changes,
+migrations, etc. It's fine to contain multiple lines of text here. Also, it can contain just a
+uselful note, depending on the impact level.
 
 Examples assuming impact level is high:
 
@@ -91,8 +100,10 @@ Optional.
 
 Can be set to "low" or "high".
 
-- `high` means the impact will be copied "Release digest" section; hence the impact field is required
+- `high` means the impact will be copied "Release digest" section; hence the impact field is
+  required
 - `low` will be omitted in CHANGELOG/CHANGELOG-vX.Y.Z in the changelog PR; hence omitted in the
   cluster release CR); it is usually not interesting change for user
--  unset value just does not imply adding the impact to Release digest section or omitting the change in YAML
+-  unset value just does not imply adding the impact to Release digest section or omitting the
+   change in YAML
 
