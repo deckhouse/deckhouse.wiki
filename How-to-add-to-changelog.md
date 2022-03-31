@@ -38,6 +38,24 @@ impact_level: low
 
 Required.
 
+<details>
+<summary>Find affected sections in project (except additionally specified)</summary>
+
+```shell
+gh pr diff $PULL_REQUEST_NUMBER |
+  egrep "([+]{3}|[-]{3}) [ab]/" |
+  cut -d/ -f2- |
+  sed 's#^ee/##' |
+  sed 's#^fe/##' |
+  sed 's#^modules/##' |
+  sed 's#[0-9][0-9][0-9]-##' |
+  cut -d/ -f1 |
+  sort |
+  uniq
+```
+
+</details>
+
 Section values are validated. Allowed valus are limited to those which are specified in the
 [changelog
 action](https://github.com/deckhouse/deckhouse/blob/main/.github/actions/milestone-changelog/action.yml#L39-L42).
@@ -64,7 +82,14 @@ sections.
 
 Required.
 
-"fix" or "feature"
+`fix` or `feature` or `chore`
+
+`fix` means user-facing problem is fixed.
+
+`chore` means housekeeping, regardless accidental fixes or features, as it is defined by the initial
+goal. The change won't (or assumably won't) affect users, like doc change, version bump, typo fix,
+refactoring, tech dept payment, etc.
+
 
 ### `summary`
 
