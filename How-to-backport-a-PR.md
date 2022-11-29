@@ -11,7 +11,7 @@ Example:
 /backport 1.39
 ```
 
-This comment will backport PR to release-1.38 and release-1.39 branches.
+This comment will backport a squashed commit of the merged PR to `release-1.38` and `release-1.39` branches.
 
 Backport action logic:
 ![backport](https://user-images.githubusercontent.com/4477098/187146926-eb78ea2a-90e9-4eae-bdb1-1d1b3a4da836.jpg)
