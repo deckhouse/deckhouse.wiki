@@ -1,10 +1,17 @@
-When you write a code to the `main` branch, sometimes you want to backport it to the previous release, `release-1.X` branch.
+Most of the time PRs are based on the `main` branch. Some PRs fix important things and should be backported (or cherry-picked in git terms). We've agreed to keep previous releases in `release-1.X` branches.
 
-There are 3 ways to automatically backport a PR to the previous release:
-1. Set milestone `v1.X.Y` and the label `status/backport` to an **opened** PR. After merge it will be backported to the `release-1.X` branch
-2. Set milestone `v1.X.Y` and the label `status/backport` to a **merged** PR. Milestone must be set first. After merge it will be backported to the `release-1.X` branch
-3. To a **merged** PR write a comment `/backport 1.X` or `/backport v1.X`. You can write a few comments for backporting to a few releases.
+There are 3 ways to backport a PR without running git in command line:
+1. **Opened** PR. Set milestone `v1.X.Y` and the label `status/backport`. This PR will be backported to the `release-1.X` branch automatically after merging.
+2. **Merged** PR without milestone. First set milestone `v1.X.Y` and then set the label `status/backport`. (Note: label before milestone will not work). This PR will be backported to the `release-1.X` branch.
+3. Any **merged** PR. Write one or several comments `/backport 1.X` or `/backport v1.X`. This PR will be backported to each mentioned `release-1.X` branches.
 
+Example:
+```
+/backport v1.38
+/backport 1.39
+```
+
+This comment will backport PR to release-1.38 and release-1.39 branches.
 
 Backport action logic:
 ![backport](https://user-images.githubusercontent.com/4477098/187146926-eb78ea2a-90e9-4eae-bdb1-1d1b3a4da836.jpg)
