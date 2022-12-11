@@ -1,4 +1,6 @@
-# How to reset deckhouse to use cm/deckhouse after updating to 1.41
+##Problem
+
+On updating to deckhouse 1.41 migration to ModuleConfig resources may fail. To run this process again, you need to reset Deckhouse to use cm/deckhouse.
 
 ## Script
 
