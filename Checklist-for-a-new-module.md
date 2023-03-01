@@ -105,7 +105,7 @@ An example:
 The helper gets the global context and the desired strategy as the input to set the `tolerations` parameter.
 
 * If the module has the `tolerations` variable in values, it will be used to set this parameter.
-* If the `frontend` or `system` strategy is used, the following rules will be added to the manifest:
+*  The following rules will be added to the manifest:
 
   ```yaml
   tolerations:
@@ -132,6 +132,7 @@ The helper gets the global context and the desired strategy as the input to set 
     value: "system"
   ```
 
+* `any-node` strategy is used to tolerate any working node.
 * For the `any-node` strategy, the rules will look as follows:
 
   ```yaml
@@ -139,7 +140,66 @@ The helper gets the global context and the desired strategy as the input to set 
   - key: node-role.kubernetes.io/master
   - key: node-role.kubernetes.io/control-plane
   - key: dedicated.deckhouse.io
+    operator: "Exists"
   - key: dedicated
+    operator: "Exists"
+  - key: DeletionCandidateOfClusterAutoscaler
+  - key: ToBeDeletedByClusterAutoscaler
+  - key: drbd.linbit.com/lost-quorum
+  - key: drbd.linbit.com/force-io-error
+  - key: drbd.linbit.com/ignore-fail-over
+  ```
+
+* `wildcard strategy` is used to tolerate everything.
+* For the `wildcard` strategy, the rules will look as follows:
+
+  ```yaml
+  tolerations:
+  - operator: Exists
+  ```
+
+Also, it is some additional strategies for use in combination with main strategies:
+
+* `cloud-provider-uninitialized` - adds toleration for cluster bootstrap time:
+
+  ```yaml
+  - key: node.cloudprovider.kubernetes.io/uninitialized
+    operator: Exists
+  ```
+
+* `no-csi` - tolerate nodes without csi running:
+
+  ```yaml
+  - key: node.deckhouse.io/csi-not-bootstrapped
+    operator: "Exists"
+    effect: "NoSchedule"  
+  ```
+
+* `storage-problems` - tolerate nodes with drbd problems:
+
+  ```yaml
+  - key: drbd.linbit.com/lost-quorum
+  - key: drbd.linbit.com/force-io-error
+  - key: drbd.linbit.com/ignore-fail-over
+  ```
+
+This additional strategy applied by default with any base strategy except `wildcard`.
+
+* `node-problems` - tolerate nodes with various problems(pressure):
+
+  ```yaml
+  - key: node.kubernetes.io/not-ready
+  - key: node.kubernetes.io/out-of-disk
+  - key: node.kubernetes.io/memory-pressure
+  - key: node.kubernetes.io/disk-pressure
+  - key: node.kubernetes.io/pid-pressure
+  - key: node.kubernetes.io/unreachable
+  - key: node.kubernetes.io/network-unavailable
+  ```
+
+* `uninitialized` - tolerate nodes with various problems - `uninitialized`, `no-csi`, `node-problems`:
+
+  ```yaml
   - key: node.deckhouse.io/uninitialized
     operator: "Exists"
     effect: "NoSchedule"
@@ -150,16 +210,27 @@ The helper gets the global context and the desired strategy as the input to set 
   - key: node.kubernetes.io/out-of-disk
   - key: node.kubernetes.io/memory-pressure
   - key: node.kubernetes.io/disk-pressure
+  - key: node.kubernetes.io/pid-pressure
+  - key: node.kubernetes.io/unreachable
+  - key: node.kubernetes.io/network-unavailable
   ```
 
-* For the `wildcard` strategy, the rules will look as follows:
+To use additional strategies simply add strategy name with prefix `with-` to helm helper. Example:
 
-  ```yaml
-  tolerations:
-  - operator: Exists
-  ```
+```gotemplate
+  {{- include "helm_lib_tolerations" (tuple . "any-node" "with-uninitialized") | nindent 2 }}
+```
 
-The helper **MUST** be used for all Deckhouse components (wherever possible) except for DaemonSets that are deployed to all cluster nodes (node-exporter, csi-node, flannel, etc.).
+To prevent use of additional strategy simply add strategy name with prefix `without-`. Currently this make sense
+only for strategy `storage-problems` because this additional strategy adds by default to base strategies except `wildcard`.
+This is usable for statefulsets, which won't sheduled on nodes with drbd problems.
+Example:
+
+```gotemplate
+  {{- include "helm_lib_tolerations" (tuple . "any-node" "without-node-problems") | nindent 2 }}
+```
+
+The helper **MUST** be used for all Deckhouse components (wherever possible).
 
 #### The HA mode for the module
 
