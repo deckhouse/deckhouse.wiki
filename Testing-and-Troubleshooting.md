@@ -60,7 +60,7 @@ for module in $(kubectl -n d8-system exec -ti ${deckhouse_pod} -- helm list | gr
 tar -czf /tmp/deckhouse_debug_${debug_date}.tar.gz ${deckhouse_debug_dir}
 ls -lah /tmp/deckhouse_debug_${debug_date}.tar.gz
 
-# Clear debug folder
+# Clear debug directory
 rm -rf ${deckhouse_debug_dir}
 ```
 

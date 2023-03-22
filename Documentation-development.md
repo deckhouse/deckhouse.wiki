@@ -1,8 +1,8 @@
 
 * The site has two parts: the versioned one is tied to a specific version (documentation), while the unversioned one includes the main pages of the site and shared assets.
-* The **versioned** documentation is located in the /docs/documentation/ (the doc pages themselves are in /docs/documentation/pages/) and the module's docs directory (/(ee|ee/fe)?/modules/<module name>/docs/).
-* The **unversioned** documentation is located in the /docs/site/ directory (the pages themselves are in /docs/site/pages/).
-* The documentation inside the module is stored in the `docs` folder as markdown files. An example: `/modules/050-some-module/docs/README.md`. The names of files in the `docs` folder of a module can only be the following:
+* The **versioned** documentation is located in the `/docs/documentation/` directory (the doc pages themselves are in /docs/documentation/pages/) and the module's docs directory (*/(ee|ee/fe)?/modules/<module name>/docs/*).
+* The **unversioned** documentation is located in the `/docs/site/` directory (the pages themselves are in the `/docs/site/pages/` directory).
+* The documentation inside the module is stored in the `docs` directory as markdown files. An example: `/modules/050-some-module/docs/README.md`. The names of files in the `docs` directory of a module can only be the following:
   * README.md — A description of the module.
   * CONFIGURATION.md — page with the module setting. The page content is generated automatically from the OpenAPI schema in the `openapi/config-values.yaml` file of the module. Typical content:
     
