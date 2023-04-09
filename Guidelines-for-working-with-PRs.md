@@ -110,7 +110,10 @@ refactoring, etc.
 
 **Required.**
 
-The changelog entry content. Single sentence that outlines the change. It is better not to use line breaks here, and please don't forget a period at the end.
+The changelog entry content. It should be descriptive and concise. It should explain the
+change to a reader who has zero context about the change. 
+
+Please don't forget a period in the end.
 
 Examples:
 
