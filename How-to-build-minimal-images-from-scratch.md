@@ -28,7 +28,7 @@ docker:
     tree apk
     ```
 
-3. Construct an rsync filter file that includes files that you'd like to whitelist:
+3. Construct an rsync filter file that includes files that you'd like to filter:
 
     ```text
     + /lib/***
@@ -37,7 +37,7 @@ docker:
 
     Take note that to traverse recursively, you have to use triple asterisks.
 
-4. Include the rsync whitelist filter file in the distroless build container.
+4. Include the rsync filter file in the distroless build container.
 
 ### Example
 
@@ -48,7 +48,7 @@ git:
 - add: /modules/021-kube-proxy/images/kube-proxy
   to: /workdir/
   includePaths:
-  - '**/file-whitelist' # copy an rsync filter into the build container
+  - '**/file-filter' # copy an rsync filter into the build container
 shell:
   install:
     - cd /workdir
@@ -56,7 +56,7 @@ shell:
     - apk add rsync
     - apk fetch -R -o . iptables ip6tables conntrack-tools # fetch "tar.gz"s
     - mkdir /apk && for apk in *.apk; do tar -xzvf "$apk" -C /apk; done
-    - mkdir /filtered-apk && rsync -av --include-from=file-whitelist --include='*/' --exclude '*' /apk/ /filtered-apk/ # pass them through a filter
+    - mkdir /filtered-apk && rsync -av --include-from=file-filter --include='*/' --exclude '*' /apk/ /filtered-apk/ # pass them through a filter
 ---
 image: your-own-distroless-image
 fromImage: common/distroless
