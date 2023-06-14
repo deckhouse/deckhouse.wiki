@@ -7,6 +7,7 @@ Correct and merge github actions with a separate PR or there will be no e2e test
 - Add new version to the `constant.js`
 - Add new version to the `e2e.multi.yml`
 - Generate workflow with the `render-workflows.sh` script
+- Create and merge a PR
 
 
 ---
