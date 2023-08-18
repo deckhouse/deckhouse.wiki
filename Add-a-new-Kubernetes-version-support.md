@@ -106,3 +106,6 @@ Correct and merge github actions with a separate PR or there will be no e2e test
     - Make sure that everything is PASSed and there are no FAILs in the `e2e.log` и `junit_01.xml` files.
     - Put the `e2e.log` и `junit_01.xml` files in the same folder (see 2.).
     - Create PR in the [repo](https://github.com/cncf/k8s-conformance).
+1. Don't forget to update Deckhouse repo after getting certification:
+   - Update info on the [site](https://deckhouse.io).
+   - Update [README.md](https://github.com/deckhouse/deckhouse/blob/main/README.md?plain=1#L26).
