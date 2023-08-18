@@ -82,3 +82,27 @@ Correct and merge github actions with a separate PR or there will be no e2e test
 	- files in 007-registrypackages/images/kubeadm-$distrib  
 1. Fix the `D8KubernetesVersionIsDeprecated` alert and raise the deprecated version there
 1. The `go_lib/dependency/k8s/drain` is taken from the upstream. You should check if it is up to date (better to raise it with client-go lib together, not with new version of kubernetes)  
+
+---
+### Phase 3 (CNCF certification)
+1. Get the [repo](https://github.com/flant/k8s-conformance).
+1. Go to the folder with the name corresponding to the version of Kubernetes (e.g., v1.27), and create the `deckhouse` folder.
+1. Get the `PRODUCT.yaml` and `README.md` files from the previous version on the test (e.g., [v1.26](https://github.com/flant/k8s-conformance/tree/master/v1.26/deckhouse)) and make changes. Set a future version of Deckhouse in the version parameter of the `PRODUCT.yaml` file (the example for the [v1.26](https://github.com/flant/k8s-conformance/blob/master/v1.26/deckhouse/PRODUCT.yaml#L3)).
+1. Follow the instructions in the `README.md` file to make tests.
+
+   TLDR:
+   - Get and unpack the latest version of the [framework](https://github.com/vmware-tanzu/sonobuoy/releases). E.g.:
+     ```shell
+     wget https://github.com/vmware-tanzu/sonobuoy/releases/download/v0.56.15/sonobuoy_0.56.17_linux_amd64.tar.gz && \
+     tar xzf sonobuoy_0.56.17_linux_amd64.tar.gz
+     ```
+   - Run `./sonobuoy run --mode=certified-conformance`.
+   - Check `./sonobuoy status`, after ~30 min. There should not be `FAILED` results. Otherwise, get the logs using the `./sonobuoy logs` command and see what's wrong.
+1. Send the results to CNCF.
+   - Get results:
+     ```shell
+     ./sonobuoy retrieve . ; mkdir ./results; tar xzf *.tar.gz -C ./results
+     ```
+    - Make sure that everything is PASSed and there are no FAILs in the `e2e.log` и `junit_01.xml` files.
+    - Put the `e2e.log` и `junit_01.xml` files in the same folder (see 2.).
+    - Create PR in the [repo](https://github.com/cncf/k8s-conformance).
