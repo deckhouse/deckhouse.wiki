@@ -12,7 +12,7 @@ Correct and merge github actions with a separate PR or there will be no e2e test
 
 ---
 ### Phase 2 (Deckhouse)
-1. Add new version to `candi/version_map.yaml  
+1. Add new version to `candi/version_map.yaml`  
     - [Find](https://kubernetes.io/releases/) and add the current version of the kubernetes  
 
 	- Update provider versions for the **ccm**  
