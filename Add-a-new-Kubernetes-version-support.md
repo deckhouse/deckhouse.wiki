@@ -70,7 +70,7 @@ Correct and merge github actions with a separate PR or there will be no e2e test
 	- constant.js  
 1. Clean templates from outdated k8s, just search (Ctrl+F and go on)
 1. Clean up deprecated hooks, also with search (Ctrl+F and go on)
-1. Add [deprecated](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) API for the new version in `modules/013-helm/hooks/metrics.go`  
+1. Add [deprecated](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) API for the new version in `modules/340-monitoring-kubernetes/hooks/helm.go`  
 	- Clean up deprecated stuff (search rep)  
 1. Update cloud-providers - `images/**/werf.yaml` and `images/**/patches`
 	- [openstack](ee/modules/030-cloud-provider-openstack/images/cloud-controller-manager)  
