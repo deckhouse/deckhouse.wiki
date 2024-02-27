@@ -84,7 +84,7 @@ shell:
     - cd /src
 # clone source code from SOURCE_REPO
     - git clone --depth 1 -b v1.11.1 {{ $.SOURCE_REPO }}/coredns/coredns.git .
-    - find /patches -name '*.patch' | xargs git apply
+    - find /patches -name '*.patch' | xargs git apply --verbose
 # export GO build variables. Set up GOXPROXY
     - export GO_VERSION=${GOLANG_VERSION} GOPROXY={{ $.GOPROXY }} GOOS=linux GOARCH=amd64 CGO_ENABLED=0
     - go build -ldflags='-extldflags "-static" -s -w -X github.com/coredns/coredns/coremain.GitCommit=v1.11.1' -o /coredns
@@ -210,7 +210,7 @@ shell:
   - git clone --depth 1 --branch v0.31.0 {{ $.SOURCE_REPO }}/vectordotdev/vector.git
   - cd /vector
   - git clone --depth 1 --branch v0.31.0 {{ $.SOURCE_REPO }}/vectordotdev/vector-deps.git /vector/vendor
-  - find /patches -name '*.patch' | xargs git apply
+  - find /patches -name '*.patch' | xargs git apply --verbose
   - |
     cat <<EOF >> .cargo/config.toml
     [source.crates-io]
@@ -341,7 +341,7 @@ shell:
   - git clone --depth 1 --branch v0.11.0 {{ .SOURCE_REPO }}/brancz/kube-rbac-proxy.git /src
   install:
   - cd /src
-  - find /patches -name '*.patch' | xargs git apply
+  - find /patches -name '*.patch' | xargs git apply --verbose
   - export GOPROXY={{ .GOPROXY }} GOOS=linux GOARCH=amd64 CGO_ENABLED=0
   - make build
   - cp /src/_output/kube-rbac-proxy-linux-$(go env GOARCH) /kube-rbac-proxy
