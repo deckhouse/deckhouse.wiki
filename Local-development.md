@@ -104,3 +104,19 @@ docker exec -ti deckhouse-testing bash
 
        ![Fill in all the fields](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/07-setup-debug-configuration.jpg)
    
+## Local building of the deckhouse images
+
+* Install (werf)[https://werf.io/documentation/v1.2/]
+
+* Then, in the deckhouse folder run:
+
+```shell
+export DOCKER_DEFAULT_PLATFORM="linux/amd64"
+export SOURCE_REPO="https://github.com" 
+export GOPROXY="https://proxy.golang.org"
+export WERF_ENV="FE"
+export CI_COMMIT_TAG=""
+export WERF_REPO="dev-registry.deckhouse.io/sys/deckhouse-oss"
+
+werf build module/image-name
+```
