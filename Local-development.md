@@ -106,7 +106,7 @@ docker exec -ti deckhouse-testing bash
    
 ## Local building of the deckhouse images
 
-* Install (werf)[https://werf.io/documentation/v1.2/]
+* Install [werf](https://werf.io/documentation/v1.2/)
 
 * Then, in the deckhouse folder run:
 
