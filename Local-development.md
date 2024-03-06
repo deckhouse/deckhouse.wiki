@@ -116,7 +116,7 @@ export SOURCE_REPO="https://github.com"
 export GOPROXY="https://proxy.golang.org"
 export WERF_ENV="FE"
 export CI_COMMIT_TAG=""
-export CI_COMMIT_REF_NAME=""
+export CI_COMMIT_REF_NAME="$(git rev-parse --abbrev-ref HEAD)"
 export WERF_REPO="dev-registry.deckhouse.io/sys/deckhouse-oss"
 
 werf build module/image-name
