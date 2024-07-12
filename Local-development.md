@@ -7,7 +7,7 @@ sudo ln -s "$PWD" /deckhouse
 In macOS, if the root filesystem is in a Read-only mode, use the following command to create a symlink:
 
 ```bash
-echo "deckhouse\t$PWD" >> /etc/synthetic.conf
+echo -e "deckhouse\t$PWD" | sudo tee /etc/synthetic.conf
 ```
 
 and reboot the OS.
