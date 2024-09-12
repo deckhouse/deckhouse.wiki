@@ -118,6 +118,7 @@ export WERF_ENV="FE"
 export CI_COMMIT_TAG=""
 export CI_COMMIT_REF_NAME="$(git rev-parse --abbrev-ref HEAD)"
 export WERF_REPO="dev-registry.deckhouse.io/sys/deckhouse-oss"
+export CLOUD_PROVIDERS_SOURCE_REPO=
 
 werf build module/image-name
 ```
