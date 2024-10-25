@@ -114,11 +114,14 @@ docker exec -ti deckhouse-testing bash
 export DOCKER_DEFAULT_PLATFORM="linux/amd64"
 export SOURCE_REPO="https://github.com" 
 export GOPROXY="https://proxy.golang.org"
+export CRATESPROXY=""
+export NPMPROXY=""
 export WERF_ENV="FE"
 export CI_COMMIT_TAG=""
 export CI_COMMIT_REF_NAME="$(git rev-parse --abbrev-ref HEAD)"
 export WERF_REPO="dev-registry.deckhouse.io/sys/deckhouse-oss"
 export CLOUD_PROVIDERS_SOURCE_REPO=
+export OBSERVABILITY_SOURCE_REPO=
 
 werf build module/image-name
 ```
