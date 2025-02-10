@@ -123,6 +123,7 @@ export WERF_REPO="dev-registry.deckhouse.io/sys/deckhouse-oss"
 export CLOUD_PROVIDERS_SOURCE_REPO=
 export OBSERVABILITY_SOURCE_REPO=
 export STRONGHOLD_PULL_TOKEN=
+export DECKHOUSE_PRIVATE_REPO=
 
 werf build module/image-name
 ```
