@@ -113,7 +113,7 @@ docker exec -ti deckhouse-testing bash
 ```shell
 export DOCKER_DEFAULT_PLATFORM="linux/amd64"
 export SOURCE_REPO="https://github.com" 
-export GOPROXY="https://proxy.golang.org"
+export GOPROXY="https://proxy.golang.org,direct"
 export CRATESPROXY=""
 export NPMPROXY=""
 export WERF_ENV="FE"
