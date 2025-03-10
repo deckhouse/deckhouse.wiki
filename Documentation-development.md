@@ -57,6 +57,19 @@ Images used in the module documentation are stored in the `/docs/documentation/i
 
 A link to an image file in the documentation is relative. An example: `![Image title](../../images/<module-name>/picture_name.png)`.
 
-## Running a site with the documentation locally
+## Checking documentation
 
-Read [the instruction](https://github.com/deckhouse/deckhouse/blob/main/docs/site/LOCAL_DEV.md)...
+There are the following ways to check the documentation:
+- [Use test or stage](#check-documentation-using-ci)
+- [Run it locally](#running-a-site-with-the-documentation-locally)
+
+### Check documentation using CI
+
+- Set the label `deploy/web/test` or `deploy/web/stage` in you PR. 
+- Once workflow finished, the documentation will be available here:
+  - [test environment](https://deckhouse.test.flant.com/products/kubernetes-platform/documentation/v1/)
+  - [stage environment](https://deckhouse.stage.flant.com/products/kubernetes-platform/documentation/v1/)
+
+### Running a site with the documentation locally
+
+Read [the instruction](https://github.com/deckhouse/deckhouse/blob/main/docs/site/README.md)...
