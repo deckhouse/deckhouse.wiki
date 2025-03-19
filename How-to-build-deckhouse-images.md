@@ -2,37 +2,21 @@
 
 When building DKP components, the use of distroless is a priority. Also any component should be able to be built without internet access. Let's look at examples of how to achieve this.
 
-## Building base DEV-images
+## Base Images
 
-The main task is to prepare images for building in which all necessary dev-packages will be installed.
-To automate this process use special utility -
-https://github.com/deckhouse/deckhouse/blob/main/tools/dev_images/create_dev_images.sh.
+Use standardized base images defined in image_versions.yml. These images contain essential build dependencies and are maintained by us.
 
-When create_dev_images.sh is running, it automatically collect BASE_ images from 
-[image_versions.yml](https://github.com/deckhouse/deckhouse/blob/main/candi/image_versions.yml) and build corresponding DEV image using Dockefile from Dockerfiles folder. After build builded DEV image pushed to the Deckhouse registry. After that script writes image name and tag to console. You should manually add it to the images_versions.yml.
+## Patch Management
 
-In general, for all base images it is possible to build a dev image that contains everything you need. However, in a few places there are problems with requiring mutually exclusive versions of packages that are available in the distribution. To resolve this conflict, the required packages are downloaded to the dev image but not installed. They are installed from the downloaded copy when building the artifact. This method does not require Internet access. Example:
+All patches are applied during artifact building phase.
 
-```yaml
-# Build luarocks assets
-FROM $BASE_ALT_DEV as luarocks-builder
-ARG SOURCE_REPO
-ENV SOURCE_REPO=${SOURCE_REPO}
-RUN apt-get install -y lua5.1-devel \
-   && git clone --branch 0.4.1 ${SOURCE_REPO}/starwing/lua-protobuf \
-   && cd lua-protobuf/ \
-   && luarocks-5.1 make rockspecs/lua-protobuf-scm-1.rockspec
-RUN cd / && \
-   git clone --branch 7-3 ${SOURCE_REPO}/luarocks-sorces/lua-iconv \
-   && cd lua-iconv/ \
-   && luarocks-5.1 install lua-iconv-7-3.src.rock
-```
+Patches are stored in the `patches/` directory of the module.
 
 ## Artifacts building
 
 The main requirement for building artifacts is to be able to build without internet access. The build varies depending on what we are building.
 
-For artifacts building we should use special dev-images, which contains all build requirements.
+For artifacts building we should use special base-images, which contains all build requirements.
 
 ### Source code storage.
 
@@ -313,7 +297,7 @@ shell:
 
 ## Final image building
 
-ALL final images must be based either on the common/distroless image or on the BASE_ALT image (it will be explained further why). The pre-built binary from the artifact is copied into this image. Example:
+ALL final images must be based either on the common/distroless image or on the BASE_ALPINE image (it will be explained further why). The pre-built binary from the artifact is copied into this image. Example:
 
 ```yaml
 image: {{ .ModuleName }}/{{ .ImageName }}
