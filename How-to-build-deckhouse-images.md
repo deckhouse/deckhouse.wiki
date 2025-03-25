@@ -49,42 +49,51 @@ Put the resulting patch into patches/go-mod.patch and use it in the build.
 An example of a build made according to the above rules:
 
 ```yaml
-artifact: {{ .ModuleName }}/coredns-artifact
-# use dev-image
-from: {{ .Images.BASE_GOLANG_21_ALPINE_DEV }}
+image: {{ .ModuleName }}/{{ .ImageName }}-src-artifact
+fromImage: common/src-artifact
+final: false
 git:
-- add: /{{ $.ModulePath }}/modules/042-{{ $.ModuleName }}/images/{{ $.ImageName }}/patches
+- add: /{{ .ModulePath }}modules/{{ .ModulePriority }}-{{ .ModuleName }}/images/{{ .ImageName }}/patches
   to: /patches
   stageDependencies:
     install:
-      - '**/*'
+    - '**/*'
+shell:
+  install:
+    - git clone --depth 1 -b v1.12.0 {{ .SOURCE_REPO }}/{{ .ImageName }}/{{ .ImageName }}.git /src
+    - cd /src
+    - git apply /patches/*.patch --verbose
+    - rm -rf /src/.git
+---
+image: {{ .ModuleName }}/{{ .ImageName }}-artifact
+from: {{ .Images.BASE_GOLANG_23_ALPINE }}
+final: false
+import:
+  - image: {{ .ModuleName }}/{{ .ImageName }}-src-artifact
+    add: /src
+    to: /src
+    before: install
 mount:
-# connect to local cache
   - fromPath: ~/go-pkg-cache
     to: /go/pkg
 shell:
   install:
-    - mkdir -p /src
+    - export GO_VERSION=${GOLANG_VERSION} GOPROXY={{ .GOPROXY }} CGO_ENABLED=0 GOOS=linux GOARCH=amd64
     - cd /src
-# clone source code from SOURCE_REPO
-    - git clone --depth 1 -b v1.11.1 {{ $.SOURCE_REPO }}/coredns/coredns.git .
-    - find /patches -name '*.patch' | xargs git apply --verbose
-# export GO build variables. Set up GOXPROXY
-    - export GO_VERSION=${GOLANG_VERSION} GOPROXY={{ $.GOPROXY }} GOOS=linux GOARCH=amd64 CGO_ENABLED=0
-    - go build -ldflags='-extldflags "-static" -s -w -X github.com/coredns/coredns/coremain.GitCommit=v1.11.1' -o /coredns
-# use deckhouse:deckhouse user as binary owner
+    - go build -ldflags='-extldflags "-static" -s -w -X github.com/{{ .ImageName }}/{{ .ImageName }}/coremain.GitCommit=v1.12.0' -o /coredns
     - chown 64535:64535 /coredns
     - chmod 0700 /coredns
 ---
 image: {{ .ModuleName }}/{{ .ImageName }}
 fromImage: common/distroless
 import:
-- artifact: {{ .ModuleName }}/coredns-artifact
-  add: /coredns
-  to: /coredns
-  before: setup
-docker:
-  ENTRYPOINT: ["/coredns"]
+  - image: {{ .ModuleName }}/{{ .ImageName }}-artifact
+    add: /coredns
+    to: /coredns
+    before: setup
+imageSpec:
+  config:
+    entrypoint: ["/coredns"]
 ```
 
 ### Python applications building
@@ -149,7 +158,7 @@ docker:
   CMD: ["start"]
 ---
 artifact: {{ $.ModuleName }}/{{ $.ImageName }}-binary-artifact
-from: {{ $.Images.BASE_ALT_DEV }}
+from: {{ $.Images.BASE_ALPINE }}
 git:
 - add: /{{ $.ModulePath }}modules/650-{{ $.ModuleName }}/images/{{ $.ImageName }}/requirements.txt
   to: /requirements.txt
@@ -172,7 +181,7 @@ Then the vendors folder is added during the build:
 
 ```yaml
 artifact: {{ $.ModuleName }}/{{ $.ImageName }}-artifact
-from: {{ $.Images.BASE_ALT_DEV }}
+from: {{ $.Images.BASE_ALPINE }}
 git:
 - add: /{{ $.ModulePath }}modules/460-{{ $.ModuleName }}/images/{{ $.ImageName }}/patches
   to: /patches
@@ -258,7 +267,7 @@ Build example:
 {{- $falcoVersion := "0.35.1" }}
 ---
 image: {{ $.ModuleName }}/{{ $.ImageName }}
-from: {{ $.Images.BASE_ALT }}
+from: {{ $.Images.BASE_ALPINE }}
 import:
 - artifact: {{ $.ModuleName }}/{{ $.ImageName }}-artifact
  add: /falco-package
@@ -278,7 +287,7 @@ docker:
  CMD: ["/usr/bin/falco"]
 ---
 artifact: {{ $.ModuleName }}/{{ $.ImageName }}-artifact
-from: {{ $.Images.BASE_ALT_DEV }}
+from: {{ $.Images.BASE_ALPINE }}
 shell:
  install:
  - git clone --branch {{ $falcoVersion }} --depth 1 {{ .SOURCE_REPO }}/falcosecurity/falco.git
@@ -310,7 +319,7 @@ import:
   EXPOSE: "8080"
 ---
 artifact: {{ .ModuleName }}/{{ .ImageName }}-artifact
-from: {{ $.Images.BASE_GOLANG_20_ALPINE_DEV }}
+from: {{ $.Images.BASE_GOLANG_23_ALPINE }}
 git:
 - add: /{{ $.ModulePath }}modules/000-{{ $.ModuleName }}/images/{{ $.ImageName }}/patches
   to: /patches
@@ -356,7 +365,7 @@ docker:
  ENTRYPOINT: ["/bin/aws-ebs-csi-driver"]
 ---
 artifact: {{ $.ModuleName }}/{{ $.ImageName }}-artifact
-from: {{ $.Images.BASE_GOLANG_20_ALPINE_DEV }}
+from: {{ $.Images.BASE_GOLANG_23_ALPINE }}
 shell:
  install:
  - export GO_VERSION=${GOLANG_VERSION}
@@ -372,7 +381,7 @@ mount:
 {{- $csiBinaries := "/bin/chmod /bin/mount /bin/mkdir /bin/rmdir /bin/umount /bin/findmnt /bin/lsblk /sbin/badblocks /sbin/blockdev /sbin/blk* /sbin/dumpe2fs /sbin/e2* /sbin/findfs /sbin/fsck* /sbin/fstrim /sbin/mke2fs /sbin/mkfs* /sbin/resize2fs /usr/sbin/parted /usr/sbin/xfs*" }}
 ---
 artifact: {{ $.ModuleName }}/{{ $.ImageName }}-binaries-artifact
-from: {{ $.Images.BASE_ALT_DEV }}
+from: {{ $.Images.BASE_ALPINE }}
 shell:
  setup:
    - /binary_replace.sh -i "{{ $csiBinaries }}" -o /relocate
