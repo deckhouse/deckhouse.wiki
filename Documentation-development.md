@@ -44,9 +44,10 @@ The YAML [front-matter](https://jekyllrb.com/docs/front-matter/) block in the he
 
 The `x-doc-` prefix in the parameter names is reserved in the OpenAPI specifications for rendering the documentation. Parameters with this prefix are only used for rendering the documentation and are not mandatory.
 A list of `x-doc-` parameters:
+- `x-doc-deprecated:` (boolean). It is used to indicate that the parameter is deprecated.
 - `x-doc-required:` (boolean). It is used to indicate explicitly on the site if a particular parameter is mandatory or optional.
 - `x-doc-default:` (arbitrary type). The default value to show on the site. It is helpful if you cannot specify the `default` parameter for some reason. The x-doc specification value must be of the same type as the target parameter, and it **cannot contain** markdown elements or arbitrary text (well, it can, but the rendering will be ugly). **Only** the value from the English version of the resource is used.
-- `x-doc-d8Editions` (array of strings). Array of Deckhouse editions the target parameter can be used with. E.g. `["se", "ee"]`.
+- `x-doc-d8Editions` (array of strings). Array of Deckhouse Kubernetes Platform editions the target parameter can be used with. E.g. `["se", "ee"]`.
 - `x-doc-example` (arbitrary type). Provides an example of the target parameter's value. If specified, it takes precedence over the `example` and `x-examples` parameters. The x-doc-example specification value can contain markdown elements or arbitrary text. **Only** the value from the English version of the resource is used.
 - `x-doc-search` (string). Comma-separated search keywords. Are used in the search index on the site to search parameters better.
 
