@@ -122,8 +122,10 @@ export CI_COMMIT_REF_NAME="$(git rev-parse --abbrev-ref HEAD)"
 export WERF_REPO="dev-registry.deckhouse.io/sys/deckhouse-oss"
 export CLOUD_PROVIDERS_SOURCE_REPO=
 export OBSERVABILITY_SOURCE_REPO=
-export STRONGHOLD_PULL_TOKEN=
-export DECKHOUSE_PRIVATE_REPO=
+export SOURCE_REPO_SSH_KEY=
+
+printf "%s\n" "$SOURCE_REPO_SSH_KEY" > ~/.ssh/source_repo_key
+ssh-add ~/.ssh/source_repo_key
 
 werf build module/image-name
 ```
