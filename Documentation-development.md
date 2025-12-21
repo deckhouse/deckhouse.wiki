@@ -51,6 +51,7 @@ A list of `x-doc-` parameters:
 - `x-doc-example` (arbitrary type). Provides an example of the target parameter's value. If specified, it takes precedence over the `example` and `x-examples` parameters. The x-doc-example specification value can contain markdown elements or arbitrary text. **Only** the value from the English version of the resource is used. Use `x-doc-examples` for specifying an array of YAMLs.
 - `x-doc-examples` (arbitrary type). Provides an ARRAY of examples of the target parameter's value. If specified, it takes precedence over the `example` and `x-examples` parameters.
 - `x-doc-search` (string). Comma-separated search keywords. Are used in the search index on the site to search parameters better.
+- `x-doc-skip` (boolean). If true, skip parameter for rendering.
 - `x-doc-map-key-name` (string). Used to specify the name of an additional parameter (object key) when describing `additionalProperties`.
 - `x-doc-pattern-name` (string). Used to specify the name of a pattern inside `pattrernProperties` object.
 
