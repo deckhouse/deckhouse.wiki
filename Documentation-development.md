@@ -35,14 +35,14 @@
 
 ### Front-matter block
 The YAML [front-matter](https://jekyllrb.com/docs/front-matter/) block in the header of the MD or HTML file can contain the following data:
-* `title` - The title of the document.
-* `lang` - language of the document. Default — `en`. Set it, if the document is not written in English.
+* `title` — document title.
+* `lang` — document language. Default — `en`. Set it if the document is not written in English.
 * `searchable` — whether to add a document to the search results on the site. Can be `false` or `true`. Default — `true`.
 * `sitemap_include` — whether to add a document to the sitemap. Can be `false` or `true`. Default — `true`.
 
-#### Related links in the Front-matter block
+#### Related links in the front-matter block
 
-In the Front-matter block, you can specify related links that will be displayed on the page in the "Additional resources" block.
+In the front-matter block, you can specify related documentation links that will be displayed on the page under "Additional resources".
 
 Example of specifying related links for pages from the DKP documentation (documents from the current repository):
 
@@ -67,11 +67,11 @@ params:
     - url: /modules/monitoring-kubernetes/
 ```
 
-The display of related links on the page works according to the following principle:
+The related links are displayed on the page according to the following principle:
 
 - If `url` is not specified, the link is not rendered in the list.
-- If `title` is not specified, but `url` contains a link to the module documentation (the link starts with `/modules/`), the link text is formed from the word "Module" followed by the name of the module referenced by `url`. For example, for `url: /modules/monitoring-kubernetes/`, the link text will be "Module monitoring-kubernetes".
-- If `title` is not specified, but `url` contains a link that does not refer to the module documentation, the link is not rendered in the list.
+- If `title` is not specified but `url` contains a link to the module documentation (the link starts with `/modules/`), the link text is formed from the word "Module" followed by the name of the module referenced by `url`. For example, for `url: /modules/monitoring-kubernetes/`, the link text will be "Module monitoring-kubernetes".
+- If `title` is not specified but `url` contains a link that does not refer to the module documentation, the link is not rendered in the list.
 
 ### OpenAPI specification
 
