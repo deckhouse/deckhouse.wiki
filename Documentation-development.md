@@ -40,6 +40,39 @@ The YAML [front-matter](https://jekyllrb.com/docs/front-matter/) block in the he
 * `searchable` — whether to add a document to the search results on the site. Can be `false` or `true`. Default — `true`.
 * `sitemap_include` — whether to add a document to the sitemap. Can be `false` or `true`. Default — `true`.
 
+#### Related links in the Front-matter block
+
+In the Front-matter block, you can specify related links that will be displayed on the page in the "Additional resources" block.
+
+Example of specifying related links for pages from the DKP documentation (documents from the current repository):
+
+```yaml
+relatedLinks:
+  - title: "Configuring the metrics collection and storage system"
+    url: ./prometheus.html
+  - title: "Integration settings"
+    url: ./alerts-integrations.html
+  - url: /modules/monitoring-kubernetes/
+```
+
+Example of specifying related links in the documentation of modules from source (the array of links `relatedLinks` is specified in `params`):
+
+```yaml
+params:
+  relatedLinks:
+    - title: "Configuring the metrics collection and storage system"
+      url: ./prometheus.html
+    - title: "Integration settings"
+      url: ./alerts-integrations.html
+    - url: /modules/monitoring-kubernetes/
+```
+
+The display of related links on the page works according to the following principle:
+
+- If `url` is not specified, the link is not rendered in the list.
+- If `title` is not specified, but `url` contains a link to the module documentation (the link starts with `/modules/`), the link text is formed from the word "Module" followed by the name of the module referenced by `url`. For example, for `url: /modules/monitoring-kubernetes/`, the link text will be "Module monitoring-kubernetes".
+- If `title` is not specified, but `url` contains a link that does not refer to the module documentation, the link is not rendered in the list.
+
 ### OpenAPI specification
 
 The `x-doc-` prefix in the parameter names is reserved in the OpenAPI specifications for rendering the documentation. Parameters with this prefix are only used for rendering the documentation and are not mandatory.
