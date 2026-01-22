@@ -1,4 +1,7 @@
 
+
+## General info
+
 * The site has two parts: the versioned one is tied to a specific version (documentation), while the unversioned one includes the main pages of the site and shared assets.
 * The **versioned** documentation is located in the `/docs/documentation/` directory (the doc pages themselves are in /docs/documentation/pages/) and the module's docs directory (*/(ee|ee/fe)?/modules/<module name>/docs/*).
 * The **unversioned** documentation is located in the `/docs/site/` directory (the pages themselves are in the `/docs/site/pages/` directory).
@@ -110,6 +113,20 @@ There are the following ways to check the documentation:
 ### Running a site with the documentation locally
 
 Read [the instruction](https://github.com/deckhouse/deckhouse/blob/main/docs/site/README.md)...
+
+
+### Update FAQ
+
+FAQ is a Jekyll collection of markdown documents. Each FAQ article is a one MD-file in one of the [docs/documentation/_faq/](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/_faq/) subfolder (subfolder doesn't affect anything now, you can create e.g. admin, user, architecture etc according to purpose).
+
+To add a new article into the FAQ:
+- Add a file, e.g. in the docs/documentation/_faq/admin folder
+- Specify the following metadata in the front-matter:
+  - title (required) — Article title (a question)
+  - lang (required) — Content language
+  - subsystems — array of subsystems, to which the article belongs. [Thelist of subsystems](https://github.com/deckhouse/deckhouse/blob/main/docs/documentation/_data/subsystems.yaml). If no subsystems specified, the '_common` will be used.
+
+Don't use header level 2 and 3 in a FAQ article as it breaks structure (level 2 - already section name, level 3 - article title). You can use header level 4 (more deeper lelevl is a bad idea).
 
 
 ## Markup (external modules documentation)
