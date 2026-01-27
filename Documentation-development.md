@@ -153,6 +153,18 @@ params:
     - url: /modules/monitoring-kubernetes/
 ```
 
+### Notes about module enabling
+
+If there are any special features regarding the enabling or disabling of the module from source, the text of such a note can be specified in the enablingNote field in front matter of a CONFIGURATION.md (and CONFIGURATION.ru.md) page:
+
+```
+params:
+  enablingNote: |
+    **Внимание.** Включение и отключение модуля имеет особенности. Читайте подробнее [в документации по настройке модуля](usage.html#включение-модуля).
+
+```
+
+
 ### Shortcodes
 
 <div id="alert-details"></div>
