@@ -201,11 +201,11 @@ Translates content based on the current language using the translations defined 
 #### Details
 
 ```go
-{{% details "Summary..."%}}
+{{< details summary="Summary..." >}}
 ## Markdown content
 
 Markdown content...
-{{% /details %}}
+{{< /details >}}
 ```
 
 ### Partials
